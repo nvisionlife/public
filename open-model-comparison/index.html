@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open model comparison</title>
+<meta name="claude:search" content="A plain-language comparison of four open-weight AI models (Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM-5.3-Flash, Qwen3.8-27B) against closed frontier models like Claude Opus 5.5 and GPT-6.2 Sol, as of December 2026. Covers intelligence scores, image, video, audio and computer-use support, API prices, speed, and which home hardware (Mac Studio, DGX Spark, RTX GPUs, Strix Halo) can run each. An interactive scale switches between smarts, price and memory, followed by use-case picks, a feature matrix, a hardware buying guide, the best machine for running GLM-5.3-Flash and DeepSeek V4.1 Flash locally, and rent-vs-buy costs for cloud GPUs (RTX Pro 6000, GB300, B200), and per-token API prices for DeepSeek V4.1 Flash.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#0b0b0c,#f2f2f3);--mut:light-dark(#55585e,#a3a6ad);--pan:light-dark(#ffffff,#1d1f22);--line:light-dark(#c9cbcf,#33363b);--acc:#ff4f00;--cl:light-dark(#0b0b0c,#e6e6e8);--yes:light-dark(#0b0b0c,#f2f2f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 14px;letter-spacing:-.02em;max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:500;margin:0 0 8px;letter-spacing:-.01em;max-width:30ch}
+h3{font-size:18px;margin:0 0 6px;font-weight:500}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;color:var(--mut)}
+.mut{color:var(--mut)}
+small,.sm{font-size:13px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding-block:10px;border-block:1px solid var(--line)}
+nav.scroll a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pan)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg)}}
+.hero{background:var(--bg)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px 28px;margin:26px 0 8px}
+.read b{display:block;font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1;letter-spacing:-.02em}
+.read b em{font-style:normal;color:var(--acc)}
+.read span{font-size:14px;color:var(--mut)}
+.scale{background:var(--pan);border-radius:14px;padding:18px clamp(12px,2vw,24px) 12px;margin-top:22px}
+#sc{width:100%;height:280px;display:block;overflow:visible}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctl button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-left:auto}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.alt{background:var(--pan)}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px;margin-top:20px}
+.pick{padding:16px 0;border-top:1px solid var(--line)}
+.pick h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pick .who{color:var(--acc);font-weight:700}
+.pick p{font-size:15px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:14px}
+td.y{font-weight:700}td.n{color:var(--mut)}
+tr.open td:first-child{color:var(--acc);font-weight:700}
+.bars{display:grid;gap:10px;margin:14px 0 6px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,5.5em);gap:10px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--cl)}
+.bar.o .t i{background:var(--acc)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 48px;margin-top:22px}
+.big{font-size:clamp(36px,5vw,56px);font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--acc)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.tier{background:var(--bg);border-radius:12px;padding:18px}
+.alt .tier{background:var(--bg)}
+.tier .p{font-size:30px;font-weight:500;line-height:1}
+.tier.best{outline:2px solid var(--acc)}
+.tier ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.tier .tag{display:inline-block;font-size:13px;color:var(--acc);font-weight:700;margin-bottom:6px}
+.fit{display:grid;gap:14px;margin-top:16px}
+.fitrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.cells span{font-size:13px;text-align:center;padding:8px 2px;border-radius:6px;background:var(--line);color:var(--mut)}
+.cells span.ok{background:var(--acc);color:#fff;font-weight:700}
+.cells span.mid{background:light-dark(#ffd0bb,#5a2a14);color:var(--ink)}
+.cells.h span{background:none;padding:0 2px;font-size:13px}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.mc{background:var(--pan);border-radius:12px;padding:18px}
+.mc h3{font-size:20px}
+.mc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:14px}
+.mc dt{color:var(--mut)}.mc dd{margin:0}
+.mc ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.src{font-size:14px;columns:2 320px;column-gap:40px}
+.src li{margin-bottom:6px;break-inside:avoid;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) minmax(0,4.5em);font-size:14px}.fitrow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#sc *{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<p class="mut sm">Open-weight AI models · as of 16 December 2026</p>
+<h1>Open models cost a fraction of Opus 5.5, but the best one still scores 12 points lower</h1>
+<p class="lede">Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM-5.3-Flash and Qwen3.8-27B, compared in plain terms with the closed frontier (Claude Opus 5.5, OpenAI GPT-6.2 Sol, GPT-6.3 Astra, Gemini 4). Only Qwen3.8-27B fits on an ordinary desktop.</p>
+<div class="read" id="read"></div>
+<div class="scale">
+<svg id="sc" role="img" aria-label="Scale comparing models"></svg>
+<div class="ctl" role="group" aria-label="What the scale shows">
+<button id="m-iq" aria-pressed="true">Smarts</button>
+<button id="m-price" aria-pressed="false">Price</button>
+<button id="m-mem" aria-pressed="false">Memory to run at home</button>
+<div class="key"><span><i style="background:var(--acc)"></i>Open weights</span><span><i style="background:var(--cl)"></i>Closed</span></div>
+</div>
+<p id="note"></p>
+</div>
+</div></header>
+
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#use">Which for what</a><a href="#can">What each can do</a><a href="#cost">Cost and speed</a><a href="#hw">Hardware</a><a href="#own">Best machine per model</a><a href="#rent">Rent vs buy</a><a href="#models">Model notes</a><a href="#trust">How to read the numbers</a>
+</nav></div></div>
+
+<section class="band" id="use"><div class="wrap">
+<h2>Use the API for the big open models; run only Qwen at home</h2>
+<p class="mut">Picks for each job, with the closed model to fall back on when quality matters more than cost.</p>
+<div class="picks" id="picks"></div>
+</div></section>
+
+<section class="band alt" id="can"><div class="wrap">
+<h2>None of the four open models can hear audio</h2>
+<p class="mut">All of them read images and can drive a computer. GLM and Qwen watch video; Kimi does through its API. For audio, add a separate speech-to-text model, or use Gemini 4 or GPT-6.3 Astra.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack" id="caps"></table></div>
+</div></section>
+
+<section class="band" id="cost"><div class="wrap">
+<h2>Cheap per word, slow per job: the open models think at great length</h2>
+<p class="mut">Prices are per 1 million tokens (about 750,000 words). One token in is far cheaper than one token out.</p>
+<div class="two">
+<div><h3>Output price, $ per 1M tokens (cheapest listed route)</h3><div class="bars" id="pbars"></div><p class="sm mut">Opus 5.5 charges 19 to 83 times more per word than DeepSeek, GLM and Qwen. Kimi is priced like a closed model.</p></div>
+<div><h3>Time per test task (Artificial Analysis)</h3><div class="bars" id="tbars"></div><p class="sm mut">They write long hidden "thinking" before answering, so a cheap model can cost more per job. Per test task Kimi costs $3.68 and Qwen3.8-27B $3.53, against GPT-6.2 Sol's $1.01. DeepSeek is the exception: $0.86 per task, writing at 232 tokens/s.</p></div>
+</div>
+<div class="scroll" style="margin-top:28px"><table class="stack" id="prices"></table></div>
+<p class="sm mut" id="pnote"></p>
+</div></section>
+
+<section class="band alt" id="hw"><div class="wrap">
+<h2>Buying hardware won't save money; buy it for privacy or offline use</h2>
+<div class="two" style="margin-top:8px">
+<div><div class="big">$700–900 a year</div><p>The API cost of heavy daily coding-agent use (about 30M tokens in, 0.5M out per day) on these open models. A $5–7k machine takes 6–8+ years to pay for itself.</p></div>
+<div><div class="big">17 GB vs 500 GB</div><p>Qwen3.8-27B fits on a gaming graphics card. DeepSeek V4.1 Flash needs about 500 GB even when shrunk to 4-bit, so it runs only in a data centre.</p></div>
+</div>
+<h3 style="margin-top:28px">What fits on which machine (4-bit copy unless noted)</h3>
+<div class="fit" id="fit"></div>
+<p class="sm mut">Orange: runs at good quality. Pale: runs only heavily shrunk (1–3 bit), which costs accuracy (GLM at 3-bit keeps about 82%).</p>
+<h3 style="margin-top:32px">Buying guide</h3>
+<div class="tiers" id="tiers"></div>
+<h3 style="margin-top:32px">Measured speed</h3>
+<p class="sm mut">"Reading" (prefill) is how fast it takes in your prompt or codebase; slow reading makes coding agents wait minutes. "Writing" is answer speed. Figures mix software and settings, so compare loosely.</p>
+<div class="scroll"><table class="stack" id="speed"></table></div>
+<p class="sm mut">Prices reflect the 2026 memory-chip shortage: an RTX 5090 sells for about $7,200 against a $1,999 list price.</p>
+</div></section>
+
+<section class="band" id="own"><div class="wrap">
+<h2>DeepSeek is bigger but cheaper to run well than GLM</h2>
+<p class="mut">DeepSeek's 3-bit copy matches the full model 97% of the time; GLM's manages 82–86%. Match is how often a compressed copy picks the same next word as the full model; KLD is drift from the full model (under 0.03 is effectively lossless). Writing is answer speed for one user; reading is how fast it takes in a prompt.</p>
+<div class="two">
+<div><div class="big">$13,900</div><p>2× DGX Spark runs both models near full quality: DeepSeek at 96–97% match, GLM at full-model benchmark scores.</p></div>
+<div><div class="big">$22,299</div><p>Mac M5 Ultra 512 GB is the one quiet box for both at full quality, but reads long prompts about 3× slower than a 4× Spark cluster.</p></div>
+</div>
+<h3 style="margin-top:28px">GLM-5.3-Flash (full 8-bit copy about 328 GB)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tier</th><th>Machine</th><th>Price</th><th>Copy (size)</th><th>Match / KLD</th><th>Writing tok/s</th><th>Reading tok/s</th></tr></thead><tbody><tr><td>Max</td><td>DGX Station GB300</td><td>$85–93k</td><td>NVFP4 182 GB, benchmarks equal the full model</td><td>≈100%</td><td>146; 231 with MTP</td><td>about 32K at 128K</td></tr><tr><td>Max</td><td>4× RTX Pro 6000 workstation</td><td>about $95–100k</td><td>W4A16 / native 8-bit</td><td>≈100%</td><td>103–227 / 54</td><td>not found</td></tr><tr><td><b>Value, full quality</b></td><td><b>2× DGX Spark</b></td><td><b>$13,900</b></td><td>NVFP4 182 GB</td><td>≈100% on benchmarks</td><td>25–31 (15 without MTP)</td><td>about 1,400, flat to 200K</td></tr><tr><td>Value, one box</td><td>Mac Studio M5 Ultra 512 GB</td><td>$22,299</td><td>about Q6, 278 GiB</td><td>95% / 0.019</td><td>32–48</td><td>slow on long prompts</td></tr><tr><td>Good</td><td>4× DGX Spark</td><td>$27,800</td><td>NVFP4</td><td>≈100%</td><td>37–69</td><td>about 1,700</td></tr><tr><td>Good</td><td>Mac M5 Ultra 256 GB</td><td>$12,299</td><td>Q4, 200 GB</td><td>92% / 0.049</td><td>about 85 (one weak source)</td><td>not found</td></tr><tr><td>Compromise</td><td>Gorgon Halo 192 GB</td><td>$6.2–7.4k</td><td>IQ4_XS, 157 GB</td><td>88% / 0.117</td><td>15</td><td>not found</td></tr><tr><td>Compromise</td><td>1× DGX Spark</td><td>$6,950</td><td>Q2, 109 GB</td><td>78% / 0.38</td><td>18; 25–64 with special software</td><td>not found</td></tr><tr><td>Floor</td><td>Strix Halo 128 GB</td><td>$3,449</td><td>Q2–IQ3, 109–120 GB</td><td>78–82%</td><td>not measured</td><td>slow</td></tr></tbody></table></div>
+<h3 style="margin-top:28px">DeepSeek V4.1 Flash (full copy about 510 GB, already partly 4-bit)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tier</th><th>Machine</th><th>Price</th><th>Copy (size)</th><th>Match / KLD</th><th>Writing tok/s</th><th>Reading tok/s</th></tr></thead><tbody><tr><td>Max</td><td>4× RTX Pro 6000 + 512 GB RAM</td><td>about $115–120k (estimate)</td><td>native</td><td>100%</td><td>686 stock, 846 tuned (Flare engine; 482 in a second build)</td><td>51,600 at 128K</td></tr><tr><td>Max</td><td>DGX Station GB300</td><td>$85–93k</td><td>native</td><td>100%</td><td>456–486 (Flare engine); about 90 on stock vLLM</td><td>90,000–94,000</td></tr><tr><td>Value, full quality</td><td>Mac Studio M5 Ultra 512 GB</td><td>$22,299</td><td>Q4 (MLX oQ4e, 432–512 GB)</td><td>97.8% / 0.0047</td><td>57 prose, 79 code (with MTP)</td><td>about 3,950</td></tr><tr><td>Agent pick</td><td>4× DGX Spark</td><td>$27,800</td><td>native 8-bit</td><td>100%</td><td>99 prose (74–77 sustained)</td><td>10,600–11,500</td></tr><tr><td><b>Best value</b></td><td><b>2× DGX Spark</b></td><td><b>$13,900</b></td><td>about 2.8–2.9-bit</td><td>96–97% / 0.01–0.02</td><td>69–82 prose, 121 code</td><td>about 3,200</td></tr><tr><td>Good</td><td>Mac M5 Ultra 256 GB</td><td>$12,299</td><td>about 3-bit (MLX, or EXL3 3.2-bit)</td><td>about 97%</td><td>67–88 prose, 96–128 code</td><td>not found</td></tr><tr><td>Compromise</td><td>1× DGX Spark</td><td>$6,950</td><td>1-bit (224–233 GB)</td><td>82–88%; coding −18%</td><td>38–45</td><td>1,690–1,830</td></tr><tr><td>Avoid</td><td>RTX 5090 desktop, 128 GB RAM</td><td>about $10k+</td><td>Q4, part on SSD</td><td>97.8%</td><td>7 (Oct version); 27 claimed on 1214 with another engine (unconfirmed)</td><td>6 min to start on a 16K prompt</td></tr></tbody></table></div>
+<p class="sm mut">Under $7k only 1–2-bit copies run, at 15–45 tok/s with noticeable quality loss. DeepSeek speeds are for the December 1214 checkpoint, mostly reported by the people who built each setup. 1214 runs at the same speed as the October version on the same software (62.4 vs 62.5 tok/s on 2× Spark); the higher figures come from newer engines such as Flare. The lookup table (about 196B values, about 203 GB to download) belongs in RAM, not on an SSD; updating from October means downloading it again. Known 1214 bug: a bare one-word prompt can return broken output on vLLM and SGLang until a pending fix lands. Sources disagree on the M5 Ultra 256 GB price ($12,299 here, $10,799 in the buying guide above).</p>
+</div></section>
+
+<section class="band alt" id="rent"><div class="wrap">
+<h2>Rent 4× RTX Pro 6000 from Nebius or RunPod, at half Verda's price</h2>
+<p class="mut">Any 4× RTX Pro 6000 rental with at least 256 GB of system RAM runs both models at full quality. GB300-class costs about 4.4× more for about 2× the speed.</p>
+<h3 style="margin-top:20px">Rentals that fit both models ($ per hour for the whole machine)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Vendor</th><th>$/hr</th><th>System RAM</th><th>Notes</th></tr></thead><tbody><tr><td>4× RTX Pro 6000</td><td>Vast.ai, verified host</td><td>$5.78</td><td>503 GB</td><td>Marketplace; reliability varies by host</td></tr><tr><td>4× RTX Pro 6000</td><td>RunPod Community</td><td>$6.76</td><td>about 750 GB</td><td>Billed per second</td></tr><tr><td>4× RTX Pro 6000</td><td><b>Nebius</b></td><td><b>$7.20</b></td><td>872 GB</td><td>Reliable, no data-transfer fees</td></tr><tr><td>4× RTX Pro 6000</td><td>Verda, Finland</td><td>$13.11</td><td>360 GB</td><td>100% renewable, EU data; stopped servers still bill</td></tr><tr><td>4× RTX Pro 6000</td><td>Hyperstack reserved / Hetzner monthly</td><td>$5.20 / €3,599 a month</td><td>720 GB / 128 GB</td><td>Hetzner: €3,599 setup fee, too little RAM for DeepSeek's table</td></tr><tr><td>GB300 class</td><td><b>Lambda 4× B200</b></td><td><b>$31.16</b></td><td>1.4 TB</td><td>Self-serve, no commitment</td></tr><tr><td>GB300</td><td>Verda 2× GB300</td><td>$31.86 (spot $15.93)</td><td>450 GB</td><td>Only GB300 rentable in small pieces without sales</td></tr><tr><td>GB300</td><td>Verda 4× GB300 (full tray)</td><td>$63.71</td><td>900 GB</td><td>Overkill for one person</td></tr><tr><td>4× Spark</td><td>none</td><td>—</td><td>—</td><td>Only single units rent, about $0.60/hr</td></tr></tbody></table></div>
+<h3 style="margin-top:28px">Monthly cost by workload</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Workload</th><th>Hours</th><th>Nebius 4× RTX</th><th>Verda 4× RTX</th><th>Lambda 4× B200</th><th>Verda 2× GB300</th><th>Pay per token (Verda, no cache)</th></tr></thead><tbody><tr><td>Part-time, 3 h × 20 days</td><td>60</td><td>$461</td><td>$897</td><td>$1,870</td><td>$2,022</td><td>$72</td></tr><tr><td>Full-time, 8 h × 22 days</td><td>176</td><td>$1,296</td><td>$2,417</td><td>$5,484</td><td>$5,717</td><td>$211</td></tr><tr><td>Agents, 16 h × 30 days</td><td>480</td><td>$3,485</td><td>$6,403</td><td>$14,957</td><td>$15,403</td><td>$576</td></tr><tr><td>Always on, 24/7</td><td>730</td><td>$5,285</td><td>$9,680</td><td>$22,747</td><td>$23,368</td><td>$876</td></tr></tbody></table></div>
+<p class="sm mut">Includes storage for about 550 GB of model files. Pay per token uses Verda's usual (non-discounted) DeepSeek price with no caching; see the per-token tables below.</p>
+<h3 style="margin-top:28px">Or pay per token: DeepSeek V4.1 Flash at non-discounted prices</h3>
+<p class="mut">Instead of renting a whole server, pay only for the words sent and received. Prices are per million tokens, before any promotion.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Provider</th><th>Checkpoint</th><th>Input</th><th>Cached input</th><th>Output</th><th>Notes</th></tr></thead><tbody><tr><td>Verda</td><td>1214 (current)</td><td>$0.30</td><td>$0.012</td><td>$1.20</td><td>Runs on Verda's shared servers in Finland (EU)</td></tr><tr><td>Cheaper Inference</td><td>1214 (current)</td><td>$0.15</td><td>$0.003</td><td>$0.60</td><td>Marketplace that routes each request to the cheapest provider; you don't choose the server or country. Its marketplace default is 71.6% below this list price</td></tr></tbody></table></div>
+<h4 style="margin:22px 0 6px;font-weight:500">Monthly cost by workload</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Workload</th><th>Hours</th><th>Tokens in / out</th><th>Verda, no cache</th><th>Verda, 85% cached</th><th>Cheaper Inference, no cache</th><th>Cheaper Inference, 85% cached</th></tr></thead><tbody><tr><td>Part-time, 3 h × 20 days</td><td>60</td><td>225M / 3.8M</td><td>$72</td><td>$17</td><td>$36</td><td>$8</td></tr><tr><td>Full-time, 8 h × 22 days</td><td>176</td><td>660M / 11M</td><td>$211</td><td>$50</td><td>$106</td><td>$23</td></tr><tr><td>Agents, 16 h × 30 days</td><td>480</td><td>1.8B / 30M</td><td>$576</td><td>$135</td><td>$288</td><td>$63</td></tr><tr><td>Always on, 24/7</td><td>730</td><td>2.7B / 46M</td><td>$876</td><td>$206</td><td>$438</td><td>$96</td></tr></tbody></table></div>
+<p class="sm mut">Assumes heavy coding-agent use of 3.75M tokens in and 62.5K out per active hour. "Cached" assumes 85% of input is context the model has already seen, typical for coding agents. Even 24/7 without caching costs 1/6 to 1/12 of renting Nebius 4× RTX ($5,285). Renting only pays off at about 6–12× this volume, roughly that many agents running non-stop. Prices read 17 December 2026; rate limits are not published.</p>
+<h3 style="margin-top:28px">Months until buying beats renting (full-time / 24/7)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Buy</th><th>Price</th><th>Electricity per month</th><th>vs Nebius 4× RTX</th><th>vs Verda 4× RTX</th><th>vs Verda 2× GB300</th></tr></thead><tbody><tr><td>4× DGX Spark</td><td>$27,800</td><td>$24 / $99</td><td>22 / 5.3</td><td>12 / 2.9</td><td>—</td></tr><tr><td>DGX Station GB300</td><td>about $89,000</td><td>$48 / $199</td><td>—</td><td>—</td><td>16 / 3.8</td></tr><tr><td>4× RTX Pro 6000 workstation</td><td>about $117,500</td><td>$37 / $151</td><td>93 / 22</td><td>51 / 12</td><td>—</td></tr></tbody></table></div>
+<ul style="margin-top:20px;max-width:75ch">
+<li><b>One person, any schedule:</b> pay per token, $23–211 a month full-time, against $1,300+ for a rented server.</li>
+<li><b>Agents around the clock:</b> rent 4× RTX Pro 6000 at $3.8–5.3k a month, or buy 4× Spark, which pays back in 3–5 months but runs 2–6× slower.</li>
+<li><b>Maximum speed:</b> Lambda 4× B200 or Verda 2× GB300 at about $31/hr, per job only; at that rate a GB300 Station pays for itself in about 4 months of 24/7 use.</li>
+<li><b>Verda</b> makes sense for renewable power, EU data location, or self-serve GB300.</li>
+</ul>
+<p class="sm mut">Electricity assumes $0.17/kWh. Rental speeds come from similar local hardware, not from rented servers. Spot servers can be taken back mid-task, and reloading the model takes 30+ minutes. Live 4-card stock at Nebius and RunPod was not checked.</p>
+</div></section>
+
+<section class="band" id="models"><div class="wrap">
+<h2>The four open models in detail</h2>
+<div class="models" id="mcards"></div>
+</div></section>
+
+<section class="band alt" id="trust"><div class="wrap">
+<h2>Trust the independent score, not the makers' charts</h2>
+<div class="two">
+<div>
+<p>Every maker shows numbers close to Claude Opus. They compare against older closed models (Opus 4.6 and 4.8, GPT-5.6) and pick tests of their own. Artificial Analysis runs the same set of tests on every model; its Intelligence Index is used here as the main yardstick, like a grade-point average.</p>
+<p>The classic tests (SWE-bench Verified, GPQA, AIME, MMMU) are no longer reported by most vendors, so they are left out. LMArena blocked automated access and is not included.</p>
+</div>
+<div>
+<p>Every figure was read from a fetched page: model cards, vendor price pages, Artificial Analysis and OpenRouter's price list. Search-engine summaries were not used for numbers, because they have invented figures before. Figures that could not be confirmed are marked "unconfirmed".</p>
+<p>Hardware speed figures come from reviewers and community benchmarks with different software and settings.</p>
+</div>
+</div>
+<h3 style="margin-top:24px">Sources</h3>
+<ul class="src" id="src"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">Compiled 16–17 December 2026; DeepSeek figures updated to the 1214 checkpoint. Prices and checkpoints change often; DeepSeek's API model changed twice in three months.</div></footer>
+
+<script>
+{
+const M=[
+ {n:"GPT-6.3 Astra",o:0,iq:64,out:40,inp:8},
+ {n:"Gemini 4 Neon",o:0,iq:62,out:15,inp:3},
+ {n:"Gemini 4 Carbon",o:0,iq:60,out:20,inp:4},
+ {n:"Claude Opus 5.5",o:0,iq:59,out:20,inp:4},
+ {n:"GPT-6.2 Sol",o:0,iq:57,out:10,inp:2},
+ {n:"Kimi K3.1 Pro",o:1,iq:47,out:8.10,mem:1509},
+ {n:"DeepSeek V4.1 Flash",o:1,iq:41,out:0.46,mem:501},
+ {n:"GLM-5.3-Flash",o:1,iq:28,out:0.24,mem:200},
+ {n:"Qwen3.8-27B",o:1,iq:20,out:1.05,mem:17}
+];
+const MODES={
+ iq:{min:0,max:70,log:0,f:v=>v,fmt:v=>String(v),ticks:[0,10,20,30,40,50,60,70],note:"Artificial Analysis Intelligence Index v5.0.2, higher is smarter. The closed models cluster at 57–64; the best open model is at 47."},
+ price:{min:0.1,max:60,log:1,f:v=>v,fmt:v=>"$"+(v<10?v.toFixed(2):v),ticks:[0.1,0.3,1,3,10,30],tf:v=>"$"+v,note:"Output price in $ per 1M tokens, cheapest listed route, log scale: each step is about 3× more. Opus 5.5 costs about 80× GLM-5.3-Flash per word."},
+ mem:{min:10,max:2500,log:1,f:v=>v,fmt:v=>v+" GB",ticks:[],marks:[[24,"Gaming GPU 24 GB"],[128,"128 GB Mac / Spark"],[256,"256 GB Mac"],[512,"512 GB Mac"]],note:"Memory needed for a 4-bit copy (open models only; closed models can't be downloaded). Lines show common machines. Only Qwen3.8-27B fits ordinary hardware; Kimi needs about 1.5 TB."}
+};
+let mode="iq";
+const svg=document.getElementById("sc");
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function draw(){
+ const W=svg.clientWidth,pad=Math.max(28,W*0.04),md=MODES[mode];
+ const X=v=>{if(md.log){const a=Math.log(md.min),b=Math.log(md.max);return pad+(Math.log(v)-a)/(b-a)*(W-2*pad)}return pad+(v-md.min)/(md.max-md.min)*(W-2*pad)};
+ const pts=M.filter(m=>(mode=="iq"?m.iq:mode=="price"?m.out:m.mem)!=null).map(m=>({...m,v:mode=="iq"?m.iq:mode=="price"?m.out:m.mem}));
+ const rowsOf=arr=>{arr.sort((a,b)=>a.v-b.v);const rows=[];for(const p of arr){p.x=X(p.v);p.w=(p.n.length+7)*7.4;p.a=p.x<pad+p.w/2?"start":p.x>W-pad-p.w/2?"end":"middle";const L=p.a=="start"?p.x:p.a=="end"?p.x-p.w:p.x-p.w/2;let r=0;while(rows[r]!=null&&L<rows[r]+12)r++;rows[r]=L+p.w;p.r=r}return rows.length};
+ const up=pts.filter(p=>!p.o),dn=pts.filter(p=>p.o);
+ const nu=rowsOf(up),nd=rowsOf(dn),y=34+nu*30,H=y+50+nd*30+(md.marks?24:0);
+ svg.style.height=H+"px";
+ let s=`<line x1="${pad}" x2="${W-pad}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="3"/>`;
+ for(const t of md.ticks){const x=X(t);s+=`<line x1="${x}" x2="${x}" y1="${y-6}" y2="${y+6}" stroke="var(--mut)"/><text x="${x}" y="${y+24}" font-size="12" fill="var(--mut)" text-anchor="middle">${esc(md.tf?md.tf(t):t)}</text>`}
+ for(const [v,l] of (md.marks||[])){const x=X(v);s+=`<line x1="${x}" x2="${x}" y1="10" y2="${H-8}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${x+5}" y="${H-10}" font-size="12" fill="var(--mut)">${esc(l)}</text>`}
+ const lay=(arr,isUp)=>{for(const p of arr){const ly=isUp?y-22-p.r*30:y+(md.ticks.length?50:30)+p.r*30;const col=p.o?"var(--acc)":"var(--cl)";
+   s+=`<line x1="${p.x}" x2="${p.x}" y1="${y}" y2="${isUp?ly+6:ly-14}" stroke="${col}" stroke-width="1.5"/><circle cx="${p.x}" cy="${y}" r="7" fill="${col}"/><text x="${p.x}" y="${ly}" font-size="13.5" font-weight="${p.o?700:500}" fill="${p.o?"var(--acc)":"var(--ink)"}" text-anchor="${p.a}">${esc(p.n)} <tspan fill="var(--mut)" font-weight="400">${esc(md.fmt(p.v))}</tspan></text>`}};
+ lay(up,true);lay(dn,false);
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+ document.getElementById("note").textContent=md.note;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+for(const k of ["iq","price","mem"]){document.getElementById("m-"+k).addEventListener("click",e=>{mode=k;for(const b of document.querySelectorAll(".ctl button"))b.setAttribute("aria-pressed",b.id=="m-"+k);draw()})}
+
+document.getElementById("read").innerHTML=[
+ ["<em>12–39</em> pts","behind Opus 5.5 (59) on the independent index"],
+ ["<em>19–83×</em>","cheaper per output word than Opus 5.5 (Kimi only 2.5×)"],
+ ["1 of 4","runs on an ordinary desktop (Qwen3.8-27B)"],
+ ["0 of 4","hear audio; three watch video"]
+].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+
+const P=[
+ ["Coding agents","DeepSeek V4.1 Flash","API, plugged into Claude Code via DeepSeek's Claude-compatible address. Smartest cheap option at 41; fall back to Opus 5.5 or Sol for hard problems."],
+ ["Vision and video","GLM-5.3-Flash","Reads video, images and files through the API. Qwen3.8-27B also watches video and runs locally for private footage."],
+ ["Computer use","GLM-5.3-Flash or DeepSeek","Both support clicking and typing on a screen (browser and desktop agents). Closed models are still more reliable here."],
+ ["Audio and voice","None of these","Add a separate speech-to-text model (DeepSeek's API sells one at $0.116 per audio hour), or use Gemini 4 or GPT-6.3 Astra, which hear audio directly."],
+ ["Cheap everyday chat","Qwen3.8-27B (local) or GLM-5.3-Flash (API)","Turn Qwen's thinking off for quick answers; GLM costs $0.24 per 1M output tokens on OpenRouter but always thinks first, so it is slow."],
+ ["Private or offline","Qwen3.8-27B","The only one that fits ordinary hardware: about 17 GB at 4-bit. DeepSeek's own API stores data in China; use another host for sensitive work."],
+ ["Best quality from open weights","Kimi K3.1 Pro","Scores 47, the closest to the closed models, and nearly ties Opus 5.5 on the maker's Terminal-Bench (65.7 vs 66.4). But it costs about as much as GPT-6.2 Sol ($2 / $10 official) and at 1.5 TB it cannot run at home."]
+];
+document.getElementById("picks").innerHTML=P.map(([a,b,c])=>`<div class="pick"><h3><span>${a}</span><span class="who">${b}</span></h3><p>${c}</p></div>`).join("");
+
+const Y="✓",N="—";
+const C=[
+ ["Model","Images","Video","Audio","Computer use","Claude Code","Context","Can download"],
+ ["Kimi K3.1 Pro",Y,Y+" API",N,Y,Y,"1M",Y+" modified MIT"],
+ ["DeepSeek V4.1 Flash",Y,N,N,Y,Y,"1M",Y+" MIT"],
+ ["GLM-5.3-Flash",Y,Y,N,Y,Y,"1M",Y+" MIT"],
+ ["Qwen3.8-27B",Y,Y,N,Y,Y,"262K",Y+" Apache 2.0"],
+ ["Claude Opus 5.5",Y,N,N,Y,Y,"1M",N],
+ ["GPT-6.2 Sol",Y,N,N,Y,"",  "1.05M",N],
+ ["GPT-6.3 Astra",Y,N,Y,Y,"","1.05M",N],
+ ["Gemini 4 Neon",Y,Y,Y,Y,"","1M",N]
+];
+const cl=v=>v===Y||String(v).startsWith(Y)?"y":v===N?"n":"";
+document.getElementById("caps").innerHTML=`<thead><tr>${C[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`+C.slice(1).map((r,i)=>`<tr class="${i<4?"open":""}">${r.map((c,j)=>`<td class="${j?cl(c):""}">${c}</td>`).join("")}</tr>`).join("")+"</tbody>";
+
+const bars=(id,rows,max,f)=>document.getElementById(id).innerHTML=rows.map(([n,v,o])=>`<div class="bar ${o?"o":""}"><span>${n}</span><div class="t"><i style="width:${Math.max(0.6,v/max*100)}%"></i></div><span class="v">${f(v)}</span></div>`).join("");
+bars("pbars",M.filter(m=>m.out!=null).sort((a,b)=>b.out-a.out).map(m=>[m.n,m.out,m.o]),40,v=>"$"+(v<10?v.toFixed(2):v));
+bars("tbars",[["Kimi K3.1 Pro",39,1],["GLM-5.3-Flash",36,1],["Qwen3.8-27B",28.1,1],["DeepSeek V4.1 Flash",14.9,1]],40,v=>v+" min");
+
+document.getElementById("prices").innerHTML=`<thead><tr><th>Model</th><th>Official in / out</th><th>Cached input</th><th>OpenRouter in / out</th><th>Notes</th></tr></thead><tbody>`+[
+ ["Kimi K3.1 Pro","$2.00 / $10.00","$0.20","$0.21 / $8.10 (cheapest host)","Highspeed tier $4 / $20; batch at 60%"],
+ ["DeepSeek V4.1 Flash","$0.30 / $1.20","$0.006","$0.15 / $0.60 (DeepSeek host); $0.034 / $0.46 cheapest","Half price off-peak; batch tier $0.05 / $0.15"],
+ ["GLM-5.3-Flash","$0.15 / $0.50","$0.03","$0.074 / $0.24","FlashX tier $0.37 / $1.25, about 200 tokens/s"],
+ ["Qwen3.8-27B","$0.50 / $3.00","$0.10","$0.035–0.99 / $1.05–3.20","Many hosts; most serve an 8-bit copy"],
+ ["Claude Opus 5.5","$4 / $20","","",""],
+ ["GPT-6.2 Sol","$2 / $10","","",""],
+ ["GPT-6.3 Astra","$8 / $40","","","$16 / $60 above 272K input tokens"],
+ ["Gemini 4 Neon","$3 / $15","","",""]
+].map((r,i)=>`<tr class="${i<4?"open":""}">${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")+"</tbody>";
+document.getElementById("pnote").textContent="DeepSeek prices are for the December 1214 checkpoint, which DeepSeek serves at unchanged prices. An earlier $0.05 / $0.48 reading belonged to the original September model.";
+
+const MC=["24 GB GPU","32 GB Mac","128 GB","256 GB Mac","512 GB Mac","Server"];
+const F=[
+ ["Qwen3.8-27B","17 GB",["ok","ok","ok","ok","ok","ok"]],
+ ["GLM-5.3-Flash","200 GB",["","","mid","ok","ok","ok"]],
+ ["DeepSeek V4.1 Flash","500 GB",["","","mid","mid","ok","ok"]],
+ ["Kimi K3.1 Pro","1.5 TB",["","","","","","ok"]]
+];
+document.getElementById("fit").innerHTML=`<div class="fitrow"><span></span><div class="cells h">${MC.map(c=>`<span>${c}</span>`).join("")}</div></div>`+F.map(([n,g,c])=>`<div class="fitrow"><span><b>${n}</b> <span class="mut sm">${g}</span></span><div class="cells">${c.map((k,i)=>`<span class="${k}" aria-label="${MC[i]}: ${k=="ok"?"fits":k=="mid"?"heavily shrunk only":"does not fit"}">${k=="ok"?"Fits":k=="mid"?"Shrunk":"No"}</span>`).join("")}</div></div>`).join("");
+
+const T=[
+ {p:"~$2k",n:"Used RTX 3090 (24 GB)",t:"Budget",l:["Add to a PC you already own","Qwen3.8-27B at about 38 words-ish/sec (unconfirmed), fast reading","24 GB is tight for very long prompts","Use the API for everything else"]},
+ {p:"$3,449",n:"Framework Desktop, Strix Halo 128 GB",t:"Widest range for the money",l:["Runs 30B and 120B-class models, GLM only at 2-bit","Slow reading: a 100k-token codebase takes 4–5 minutes","Qwen3.8-class dense models write slowly (about 11 tokens/s)"]},
+ {p:"~$5,400",n:"Apple M5 Max, 128 GB",t:"Best value",b:1,l:["Quiet, about 100–300 W","Reading speed close to DGX Spark, writing about 2× faster","GLM only at 2–3 bit","Use MLX; LM Studio's llama.cpp engine can leave the speed-up hardware off (about 2× slower reading)"]},
+ {p:"$6,950",n:"NVIDIA DGX Spark, 128 GB",t:"Only if you need CUDA",l:["NVIDIA software (vLLM, NVFP4) works out of the box","Slower than the M5 Max at writing (273 GB/s memory)","GLM-5.3-Flash at 2-bit: 17.7 tokens/s"]},
+ {p:"$10,799",n:"Mac Studio M5 Ultra, 256 GB",t:"Runs GLM properly",l:["The only single box for GLM-5.3-Flash at about 4-bit","DeepSeek at 2–3 bit only","512 GB model costs $22,299"]},
+ {p:"$16,000",n:"RTX Pro 6000, 96 GB",t:"Fastest, poor value",l:["2–4× faster reading than Macs","GLM and DeepSeek don't fit"]}
+];
+document.getElementById("tiers").innerHTML=T.map(t=>`<div class="tier ${t.b?"best":""}"><span class="tag">${t.t}</span><div class="p">${t.p}</div><h3 style="margin-top:6px">${t.n}</h3><ul>${t.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+document.getElementById("speed").innerHTML=`<thead><tr><th>Machine</th><th>Memory speed</th><th>~27–32B dense, writing</th><th>120B-class MoE, reading / writing</th></tr></thead><tbody>`+[
+ ["RTX 5090 (32 GB)","1.8 TB/s","61 tok/s","doesn't fit"],
+ ["RTX Pro 6000 (96 GB)","1.8 TB/s","","6,512 / 221 tok/s"],
+ ["3× used RTX 3090","936 GB/s each","~38 tok/s (unconfirmed, one card)","1,642 / 124 tok/s"],
+ ["DGX Spark (128 GB)","273 GB/s","38–50 tok/s (with tricks)","1,723 / 39 tok/s"],
+ ["Strix Halo (128 GB)","256 GB/s","11 tok/s","340–430 / 34 tok/s"],
+ ["M5 Max (128 GB)","614 GB/s","24 tok/s (6-bit)","1,325–2,710 / 65–88 tok/s"],
+ ["M5 Ultra","~1.2 TB/s","~55 tok/s (Qwen3.8-27B 4-bit)","about 80 tok/s writing"]
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")+"</tbody>";
+
+const MD=[
+ {n:"Kimi K3.1 Pro",by:"Moonshot AI",d:[["Released","23 Oct 2026"],["Size","2.8T total, 104B active"],["Inputs","Text, images; video via API"],["Context","1M"],["Thinking","Always on per Moonshot (low, high, max); OpenRouter also offers none"],["License","Modified MIT: credit Kimi above 100M users or $20M a month"],["Score","47"]],c:["Best open model on the independent score; about 3.5 months behind the closed frontier","Fairly concise (72k tokens per task) but slow: 39 minutes per task, ~3 minutes before the answer starts, 31 tokens/s","Priced like GPT-6.2 Sol at Moonshot; some hosts are far cheaper on input","1.5 TB at 4-bit; even the 1-bit copy (593 GB) exceeds a 512 GB Mac","Works in Claude Code through Moonshot's Claude-compatible endpoint"]},
+ {n:"DeepSeek V4.1 Flash",by:"DeepSeek",d:[["Released","10 Sep 2026; current checkpoint 1214, 14 Dec"],["Size","763B total, 8–16B active per word"],["Inputs","Text, images"],["Context","1M in, 384K out"],["Thinking","On or off, effort 1–100"],["License","MIT"],["Score","41"]],c:["Smartest of the three Flash-class models, and the cheapest route to near-frontier coding","The December 1214 update lifted the independent score from 32 to 41 and DeepSeek's coding test from 39.2 to 61.1 (53.0 in an independent rerun); it now runs tool calls in parallel","About 500 GB even shrunk: API only for almost everyone","Wordy but fast: 208k output tokens and 14.9 minutes per test task, yet 232 tokens/s and $0.86 per task, less than GPT-6.2 Sol's $1.01","DeepSeek's own API stores data in China","The API alias has switched checkpoints twice in three months"]},
+ {n:"GLM-5.3-Flash",by:"Z.ai (Zhipu)",d:[["Released","26 Aug 2026"],["Size","320B total, 18B active"],["Inputs","Text, images, video, files"],["Context","1M in, 128K out"],["Thinking","Always on (low, high, max)"],["License","MIT"],["Score","28"]],c:["The most multimedia-capable: reads video and drives browsers and desktops","Slowest: 36 minutes and 134k tokens per test task, ~107 s before the answer starts","Maker claims near-Opus 4.8 results; the independent score disagrees","Needs a 256 GB Mac for a good-quality local copy; no local Ollama build yet"]},
+ {n:"Qwen3.8-27B",by:"Alibaba Qwen",d:[["Released","14 Aug 2026"],["Size","27B, dense (all active)"],["Inputs","Text, images, video"],["Context","262K (1M with YaRN)"],["Thinking","On by default, can turn off"],["License","Apache 2.0"],["Score","20"]],c:["The one to run at home: 17 GB at 4-bit, works in Ollama, LM Studio, MLX and llama.cpp","Weakest on the independent score; maker claims 84.3 on a computer-use test (unconfirmed elsewhere)","Wordy enough that per job it costs more than GPT-6.2 Sol via the API","No longer Alibaba's newest: Qwen4-35B-A3B came out 3 Dec 2026"]}
+];
+document.getElementById("mcards").innerHTML=MD.map(m=>`<article class="mc"><h3>${m.n}</h3><div class="sm mut">${m.by}</div><dl>${m.d.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><ul>${m.c.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+
+const S=[
+ ["Artificial Analysis leaderboard","https://artificialanalysis.ai/leaderboards/models"],
+ ["Kimi K3.1 Pro model card","https://huggingface.co/moonshotai/Kimi-K3.1-Pro"],
+ ["Kimi pricing","https://platform.kimi.ai/docs/pricing/chat"],
+ ["DeepSeek V4.1 Flash model card","https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"],
+ ["DeepSeek API pricing","https://api-docs.deepseek.com/quick_start/pricing"],
+ ["DeepSeek change log","https://api-docs.deepseek.com/updates"],
+ ["GLM-5.3-Flash model card","https://huggingface.co/zai-org/GLM-5.3-Flash"],
+ ["GLM-5.3-Flash docs","https://docs.z.ai/guides/vlm/glm-5.3-flash.md"],
+ ["Z.ai pricing","https://docs.z.ai/guides/overview/pricing.md"],
+ ["Qwen3.8-27B model card","https://huggingface.co/Qwen/Qwen3.8-27B"],
+ ["Qwen Cloud: Qwen3.8-27B","https://www.qwencloud.com/models/qwen3.8-27b"],
+ ["OpenRouter model list","https://openrouter.ai/api/v1/models"],
+ ["Claude Opus 5.5 announcement","https://www.anthropic.com/news/claude-opus-5-5"],
+ ["OpenAI GPT-6.2 Sol docs","https://developers.openai.com/api/docs/models/gpt-6.2-sol"],
+ ["OpenAI GPT-6.3 Astra announcement","https://openai.com/index/introducing-gpt-6-3-astra/"],
+ ["Gemini API pricing","https://ai.google.dev/gemini-api/docs/pricing"],
+ ["DGX Spark benchmarks (Hardware Corner)","https://www.hardware-corner.net/first-dgx-spark-llm-benchmarks/"],
+ ["M5 Max benchmarks (Hardware Corner)","https://www.hardware-corner.net/m5-max-local-llm-benchmarks-20261233/"],
+ ["RTX 5090 benchmarks (Hardware Corner)","https://www.hardware-corner.net/rtx-5090-llm-benchmarks/"],
+ ["Strix Halo tests (lhl)","https://github.com/lhl/strix-halo-testing"],
+ ["Mac Studio M5 Ultra review (BGR)","https://www.bgr.com/2264114/mac-studio-m5-ultra-review/"],
+ ["GLM-5.3-Flash on DGX Spark (Classmethod)","https://dev.classmethod.jp/en/articles/dgx-spark-glm-5-3-flash-first-touch/"],
+ ["Framework Gorgon Halo price (HW Busters)","https://hwbusters.com/news/framework-desktop-goes-to-192gb-with-gorgon-halo-and-the-price-nearly-doubles-to-6799/"],
+ ["DeepSeek V4.1 Flash vLLM recipe","https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md"],
+ ["Unsloth DeepSeek V4.1 Flash quant quality","https://unsloth.ai/docs/models/deepseek-v4.1-flash.md"],
+ ["NVIDIA GLM-5.3-Flash NVFP4 model card","https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4"],
+ ["4× RTX Pro 6000 DeepSeek run (Level1Techs)","https://forum.level1techs.com/t/262032"],
+ ["DGX Station specs (NVIDIA)","https://www.nvidia.com/en-us/products/workstations/dgx-station/"],
+ ["Verda pricing","https://verda.com/pricing"],
+ ["Cheaper Inference: DeepSeek V4.1 Flash 1214","https://www.cheaperinference.com/models/deepseek-v4.1-flash-1214"],
+ ["DeepSeek V4.1 Flash 1214 model card","https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"],
+ ["Artificial Analysis: DeepSeek V4.1 Flash 1214","https://artificialanalysis.ai/models/deepseek-v4-1-flash"],
+ ["4× DGX Spark on 1214 (MiaAI Lab)","https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-4x-DGX-Sparks"],
+ ["4× RTX Pro 6000 on 1214 (PureTensorAI)","https://huggingface.co/PureTensorAI/DeepSeek-V4.1-Flash-1214-FLARE"],
+ ["M5 Ultra 512 GB on 1214 (mlx-community)","https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp"],
+ ["Nebius prices","https://nebius.com/prices"],
+ ["RunPod pricing","https://www.runpod.io/pricing"],
+ ["Lambda pricing","https://lambda.ai/pricing"],
+ ["Hyperstack GPU pricing","https://www.hyperstack.cloud/gpu-pricing"],
+ ["Hetzner GPU servers","https://www.hetzner.com/dedicated-rootserver/matrix-gpu"],
+ ["Mac Studio 512 GB price (Macworld)","https://macworld.com/article/3271691/the-mac-studio-with-512gb-of-ram-is-shipping-and-it-costs-new-car-money.html"]
+];
+document.getElementById("src").innerHTML=S.map(([a,u])=>`<li><a href="${u}">${a}</a></li>`).join("");
+}
+</script>
+</body>
+</html>
