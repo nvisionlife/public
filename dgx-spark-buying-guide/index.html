@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DGX Spark buying guide: NVIDIA vs other GB10 brands</title>
+<meta name="description" content="NVIDIA DGX Spark vs ASUS, Lenovo, HP, Dell, Acer, MSI and Gigabyte GB10 boxes: prices, parts, tests and buying advice for one or two units. December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#0b0b0c,#f2f2f3);--mut:light-dark(#55585e,#a3a6ad);--pan:light-dark(#fff,#1d1f22);--line:light-dark(#d7d8db,#2c2e32);--acc:#ff4f00;--good:light-dark(#0a7a3d,#4cc685);--warn:light-dark(#a35a00,#f0a640)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,14px) 80px}
+a{color:var(--acc)}
+.back{font-size:14px;text-decoration:none}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:500;margin:14px 0 10px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 26px}
+h2{font-size:24px;font-weight:500;margin:46px 0 6px;letter-spacing:-.01em}
+h2+p.note{margin-top:0}
+.note{color:var(--mut);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+nav a{background:var(--pan);border-radius:999px;padding:5px 12px;font-size:14px;text-decoration:none;color:var(--ink)}
+nav a:hover,nav a:focus-visible{outline:2px solid var(--acc)}
+.verdict{background:var(--pan);border-left:4px solid var(--acc);border-radius:10px;padding:18px 20px}
+.verdict p{margin:6px 0}
+.verdict b{font-weight:700}
+.wrap{overflow-x:auto;background:var(--pan);border-radius:10px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.pick td{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.good{color:var(--good)}.warn{color:var(--warn)}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--mut);white-space:nowrap}
+ul{padding-left:20px}li{margin:3px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--pan);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:16px;font-weight:500}
+.card p{margin:0;font-size:14.5px}
+footer{margin-top:56px;color:var(--mut);font-size:13px}
+footer li{word-break:break-word}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Projects</a>
+<h1>Which DGX Spark to buy</h1>
+<p class="sub">NVIDIA's DGX Spark against seven other brands of the same GB10 box. Prices checked 24 Dec 2026 (US). For running large AI models on one or two units.</p>
+
+<nav>
+<a href="#verdict">Verdict</a><a href="#tests">Tests</a><a href="#parts">Parts</a><a href="#prices">Prices</a><a href="#two">Two units</a><a href="#later">One now, one later</a><a href="#avoid">Avoid</a><a href="#sources">Sources</a>
+</nav>
+
+<section id="verdict">
+<h2>Verdict</h2>
+<div class="verdict">
+<p><b>Is NVIDIA's own Spark better than the other brands?</b> <b>No, not meaningfully.</b> All eight brands use the same chip, the same 128 GB of memory and the same networking. In tests the brands land within about 15% of each other on speed; the differences follow cooling, and NVIDIA's runs among the hotter units.</p>
+<p><b>Where NVIDIA's version wins:</b> a fast 4 TB drive as standard, an all-metal case, and firmware updates first. <b>Where it loses:</b> a 1-year warranty that ends if the unit is resold, no on-site repair, no power light, and a smaller power supply than Dell's.</p>
+<p><b>Still the best value today</b>, because it's the cheapest in-stock 128 GB unit with enough storage: <b>$6,949.99 for 4 TB</b> (Amazon, sold by Micro Center). The cheaper brands come with 1 TB, which 730 GB of models would nearly fill, or are backordered for weeks.</p>
+</div>
+</section>
+
+<section id="tests">
+<h2>Test results vs NVIDIA's Spark</h2>
+<p class="note">StorageReview ran the same vLLM test (GPT-OSS-120B, batch 64) on each brand, Jan–Apr 2026, with NVIDIA's Spark as the reference. NVIDIA's own speed appears only in their charts, described as tracking the other brands closely. Lenovo and MSI were not tested. Temperatures are software readings; noise was not measured there.</p>
+<div class="wrap"><table>
+<thead><tr><th>Unit</th><th>Prefill tok/s</th><th>Answer speed tok/s</th><th>Peak CPU / GPU °C</th><th>Noise</th><th>Power</th><th>Reliability reports</th></tr></thead>
+<tbody>
+<tr class="pick"><td><b>NVIDIA DGX Spark</b></td><td class="n">reference (charts only)</td><td class="n">"tracks closely"</td><td class="n">87–88 / 80–82 <span class="warn">(hotter group)</span></td><td class="n">37.5 dBA at 18 in (Tom's)</td><td>≈160 W at wall; highest sustained GPU power</td><td><span class="warn">Hard power-offs above ≈90 W GPU; fix: cap GPU clock</span></td></tr>
+<tr><td>Gigabyte AI TOP Atom</td><td class="n">2,771</td><td class="n"><span class="good">299</span></td><td class="n">90 / 81</td><td>—</td><td>75.5 W GPU</td><td>One thermal shutdown, fixed by BIOS update</td></tr>
+<tr><td>Acer Veriton GN100</td><td class="n">2,778</td><td class="n">292</td><td class="n"><span class="good">75 / 69 (coolest)</span></td><td>—</td><td>69 W GPU</td><td>Memory showed 119 GB vs 121 GB (June)</td></tr>
+<tr><td>Dell Pro Max GB10</td><td class="n">2,707</td><td class="n">274</td><td class="n">≈88 / ≈80</td><td>Quieter than NVIDIA (Geerling, no dB)</td><td>280 W supply</td><td>—</td></tr>
+<tr><td>HP ZGX Nano G1n</td><td class="n">2,773</td><td class="n">263</td><td class="n"><span class="good">77 / 69</span></td><td>27.6 dBA load <span class="tag">likely spec</span></td><td>≈228 W system peak</td><td>—</td></tr>
+<tr><td>ASUS Ascent GX10</td><td class="n">2,700</td><td class="n">260</td><td class="n">87 / 82</td><td>—</td><td>Under 200 W (STH)</td><td>Same power-offs as NVIDIA; firmware fixed 119→121 GB memory</td></tr>
+</tbody></table></div>
+<p class="note"><b>Bottom line:</b> prefill within ≈3%, answer speed within ≈15% across brands, and the spread follows cooling, not the badge. No test shows NVIDIA's Spark meaningfully faster or slower. It runs among the hotter units, and the power-off issue affects NVIDIA and ASUS units alike. ServeTheHome found NVIDIA and ASUS even on CPU tests.</p>
+</section>
+
+<section id="parts">
+<h2>Parts and build</h2>
+<p class="note">Identical in every unit: GB10 chip, 128 GB LPDDR5X memory (273 GB/s), ConnectX-7 network card with two 200 Gb ports for linking units, DGX OS. ServeTheHome: "the core hardware in each and every one thus far has been the same."</p>
+<div class="wrap"><table>
+<thead><tr><th>Unit</th><th>Storage drive</th><th>Cooling / power</th><th>Case</th><th>Warranty and support</th></tr></thead>
+<tbody>
+<tr><td><b>NVIDIA DGX Spark</b></td><td>4 TB Samsung PM9E1, PCIe Gen5, self-encrypting <span class="good">(best standard drive)</span></td><td>2 fans + vapor chamber, metal-foam vents; 240 W</td><td>Aluminium, 1.2 kg</td><td>1 yr; <span class="warn">ends if resold</span>; no power light; firmware first</td></tr>
+<tr><td><b>ASUS Ascent GX10</b></td><td>1/2 TB Gen4, 4 TB Gen5 (Phison TLC on test unit)</td><td>2 fans; 240 W; ServeTheHome: "great cooling"</td><td>Metal, 1.48 kg</td><td>1 yr; <span class="warn">store sales final; drive swap not supported</span>; Kensington lock</td></tr>
+<tr><td><b>Lenovo ThinkStation PGX</b></td><td>Up to 4 TB, self-encrypting</td><td>240 W</td><td>Same size and weight as NVIDIA</td><td><span class="good">1 yr on-site</span></td></tr>
+<tr><td><b>HP ZGX Nano G1n</b></td><td>1/2/4 TB Gen4 self-encrypting TLC</td><td>Air cooled; 240 W</td><td>Recycled aluminium, 1.25 kg</td><td>1 yr + <span class="good">Care Pack upgrades</span>; power light; HP says not upgradable</td></tr>
+<tr><td><b>Dell Pro Max GB10</b></td><td>1 TB TLC or <span class="warn">2 TB QLC (slower, wears faster)</span>; 4 TB TLC</td><td>Front-to-back airflow; <span class="good">280 W</span>; Geerling: quieter, no throttling</td><td>1.31 kg</td><td><span class="good">12 mo on-site after remote diagnosis; ProSupport Plus</span>; power light</td></tr>
+<tr><td><b>MSI EdgeXpert</b></td><td>4 TB Samsung PM9E1 Gen5 (same as NVIDIA) + drive cooler</td><td>2 fans + vapor chamber; 240 W</td><td>1.2 kg</td><td>1 yr</td></tr>
+<tr><td><b>Gigabyte AI TOP Atom</b></td><td>1 TB Gen4; 4 TB model Gen5</td><td>2 fans; 240 W</td><td>1.2 kg; built-in speakers</td><td><span class="good">Next-day on-site (US, via AVADirect)</span></td></tr>
+<tr><td><b>Acer Veriton GN100</b></td><td>4 TB</td><td>240 W; coolest in tests</td><td>1.2 kg</td><td>Sources conflict (1 or 3 yr) <span class="tag">unverified</span></td></tr>
+</tbody></table></div>
+<p class="note">Only real parts downgrade on other brands: cheaper models use slower Gen4 drives, or QLC on Dell's 2 TB. Choose a 4 TB model to avoid it. Other brands' firmware must come from that brand and can arrive later than NVIDIA's.</p>
+</section>
+
+<section id="prices">
+<h2>Prices for one 128 GB unit</h2>
+<p class="note">Read off retailer pages on 24 Dec 2026 unless marked. Newegg, B&amp;H, Micro Center's site and NVIDIA's store blocked automated checks.</p>
+<div class="wrap"><table>
+<thead><tr><th>Unit</th><th>Storage</th><th>Price</th><th>Seller and stock</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>ASUS Ascent GX10</td><td>1 TB</td><td class="n">$6,044.99</td><td>CDW, 2–4 days</td><td>Cheapest, but 1 TB too tight; no drive swap</td></tr>
+<tr><td>Lenovo ThinkStation PGX</td><td>1 TB / 2 TB</td><td class="n">$6,165.99 / $7,386.99</td><td>CDW, 4–6+ weeks</td><td>2 TB costs more than NVIDIA's 4 TB</td></tr>
+<tr><td>Acer Veriton GN100</td><td>4 TB</td><td class="n">$6,699.99</td><td>Amazon, third-party seller</td><td>Coolest, but seller warranty risk</td></tr>
+<tr><td>HP ZGX Nano G1n</td><td>2 TB</td><td class="n">$6,933.99</td><td>CDW, 4–6+ weeks (list $5,849, out of stock at HP)</td><td>Good only if HP restocks at list</td></tr>
+<tr class="pick"><td><b>NVIDIA DGX Spark</b></td><td><b>4 TB</b></td><td class="n"><b>$6,949.99</b></td><td><b>Amazon, sold by Micro Center, in stock</b></td><td><b>Best value</b></td></tr>
+<tr><td>Dell Pro Max GB10</td><td>2 TB QLC</td><td class="n">$8,111</td><td>Dell, in stock; cable $50</td><td>Best support, $1,160 more</td></tr>
+<tr><td>MSI EdgeXpert</td><td>4 TB</td><td class="n">$8,707.99</td><td>CDW</td><td>Overpriced</td></tr>
+<tr><td>Gigabyte AI TOP Atom</td><td>4 TB</td><td class="n">$9,469.99</td><td>CDW (eBay "new" $6,499, 23 Dec snapshot)</td><td>Overpriced new</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="two">
+<h2>Two linked units</h2>
+<div class="wrap"><table>
+<thead><tr><th>Plan</th><th>Total</th><th>Notes</th></tr></thead>
+<tbody>
+<tr class="pick"><td><b>2 × NVIDIA 4 TB + cable</b></td><td class="n"><b>≈ $13,950–14,110</b></td><td>Cable $50 (Dell) to $211 (ASUS, Amazon)</td></tr>
+<tr><td>NVIDIA 2-pack, cable included</td><td class="n">$13,999.99</td><td>3 Dec price; NVIDIA's store didn't load on 24 Dec</td></tr>
+<tr><td>2 × ASUS GX10 1 TB + cable</td><td class="n">≈ $12,140–12,300</td><td>Saves ≈ $1,800, but 1 TB each</td></tr>
+<tr><td>2 × HP 2 TB at list + cable</td><td class="n">≈ $11,750</td><td>Only if HP restocks</td></tr>
+</tbody></table></div>
+<p class="note">Cable: one 0.4–0.5 m QSFP cable, port to port. NVIDIA-approved parts: Amphenol NJAAKK-N911 (0.4 m) / NJAAKK0006 (0.5 m), Luxshare LMTQF022-SD-R. Only NVIDIA's 2-pack includes one.</p>
+</section>
+
+<section id="later">
+<h2>Buy one now, add one later</h2>
+<div class="cards">
+<div class="card"><h3>2-pack saving?</h3><p>None. The last confirmed bundle price was $51 more than two singles, cable included.</p></div>
+<div class="card"><h3>Will prices fall?</h3><p>Unlikely. $3,999 → $4,699 (Feb) → $6,950 (Oct); German prices +19% Oct–Dec; memory supply tight through 2028; no Spark successor announced.</p></div>
+<div class="card"><h3>Cost of waiting</h3><p>Each 10% rise adds ≈ $695 to the second unit.</p></div>
+<div class="card"><h3>Mix brands?</h3><p>Works: owners link NVIDIA with ASUS, HP, Gigabyte and Lenovo. Keep firmware versions matched. Buying NVIDIA twice is safest; some Dell and Lenovo versions are already discontinued.</p></div>
+<div class="card"><h3>One unit alone runs</h3><p>Qwen3.8-27B well (≈ 38 tok/s). GLM-5.3-Flash and DeepSeek V4.1 Flash only heavily shrunk, with worse answers. Two-unit model builds need both.</p></div>
+<div class="card"><h3>Returns</h3><p>Best Buy holiday returns to 14 Jan; NVIDIA store 30 days <span class="tag">unconfirmed</span>; Micro Center 15 days; ASUS store final sale. No price-drop refunds anywhere.</p></div>
+</div>
+</section>
+
+<section id="avoid">
+<h2>Avoid</h2>
+<ul>
+<li><b>Used NVIDIA units:</b> warranty "voided when the Warranted Product is transferred."</li>
+<li><b>128 GB units under ≈ $5,800 from unknown sellers:</b> scam flag. One Amazon "MSI Spark" was a knock-off MSI wouldn't cover.</li>
+<li><b>Acer 4 TB at $4,699:</b> probably a pricing error; out of stock.</li>
+<li><b>64 GB versions:</b> too small for these models.</li>
+<li><b>1 TB units</b> if you store large models: 730 GB leaves almost no room.</li>
+</ul>
+</section>
+
+<footer id="sources">
+<p><b>Sources</b> (fetched 24 Dec 2026 unless noted)</p>
+<ul>
+<li>StorageReview thermal comparison (25 Jan 2026): storagereview.com/review/nvidia-dgx-spark-thermal-test-how-oem-cooling-designs-stack-up</li>
+<li>StorageReview reviews (Mar–Apr 2026): Acer Veriton GN100, Gigabyte AI TOP Atom, Dell Pro Max with GB10, ASUS Ascent GX10, HP ZGX Nano G1n</li>
+<li>Tom's Hardware DGX Spark review, noise and power (27 Jan 2026): tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/4</li>
+<li>Jeff Geerling, Dell vs DGX Spark (26 Dec 2025): jeffgeerling.com/blog/2025/dells-version-dgx-spark-fixes-pain-points</li>
+<li>ServeTheHome reviews: ASUS Ascent GX10, Gigabyte AI TOP Atom, MSI EdgeXpert; GB10 firmware article</li>
+<li>Teardown: chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/</li>
+<li>Spec sheets: nvidia.com DGX Spark; ASUS GX10 tech spec; Lenovo PSREF ThinkStation PGX; HP ZGX Nano QuickSpecs; MSI EdgeXpert spec PDF; Dell Pro Max with GB10</li>
+<li>NVIDIA warranty: nvidia.com/en-us/support/warranty/dgx-spark/</li>
+<li>NVIDIA developer forum: usable memory by brand (t/363849), power-offs (t/373251, t/378315), Gigabyte owners (t/372608), cross-brand clusters</li>
+<li>NVIDIA clustering docs (approved cables): docs.nvidia.com spark-clustering</li>
+<li>Prices: CDW, Amazon, dell.com, eshop.asus.com (24 Dec); gpuwerk.com GB10 comparison (3 Dec); videocardprices.com (23 Dec)</li>
+</ul>
+<p>Prices change daily; check before buying. Figures marked unverified came from search snippets or secondary summaries. Not affiliated with any seller.</p>
+</footer>
+</main>
+</body>
+</html>
